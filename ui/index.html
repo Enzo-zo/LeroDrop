@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark" data-lang="zh">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LeroDrop</title>
+  <link rel="stylesheet" href="styles/tokens.css" />
+  <link rel="stylesheet" href="styles/components.css" />
+</head>
+<body>
+  <div id="appShell" class="app-shell">
+    <!-- Left Navigation Rail -->
+    <aside class="sidebar" id="sidebar">
+      <div class="brand-header">
+        <img class="brand-icon" src="assets/brand_icon.png" alt="LeroDrop" />
+        <div class="brand-meta">
+          <span class="brand-name" id="brandTitle">LeroDrop</span>
+          <span class="brand-author" id="brandSubtitle">v2.00</span>
+        </div>
+        <button class="rail-toggle-btn" id="btnToggleRail" title="Ctrl+S" aria-label="Toggle Sidebar"></button>
+      </div>
+
+      <div class="nav-section">
+        <div class="nav-section-label" data-i18n="navSectionWorkspace">工作台</div>
+        <button class="nav-item active" data-view="downloads" id="navDownloads">
+          <span class="nav-icon" data-icon="download"></span>
+          <span class="nav-label" data-i18n="navDownloads">下载队列</span>
+          <span class="nav-badge" id="badgeDownloads">0</span>
+        </button>
+        <button class="nav-item" data-view="converter" id="navConverter">
+          <span class="nav-icon" data-icon="converter"></span>
+          <span class="nav-label" data-i18n="navConverter">格式工坊</span>
+          <span class="nav-badge" id="badgeConverter" style="display:none">0</span>
+        </button>
+        <button class="nav-item" data-view="accounts" id="navAccounts">
+          <span class="nav-icon" data-icon="accounts"></span>
+          <span class="nav-label" data-i18n="navAccounts">账户管理</span>
+          <span class="nav-badge" id="badgeAccounts">0</span>
+        </button>
+        <button class="nav-item" data-view="settings" id="navSettings">
+          <span class="nav-icon" data-icon="settings"></span>
+          <span class="nav-label" data-i18n="navSettings">偏好设置</span>
+        </button>
+      </div>
+
+      <div class="nav-divider"></div>
+
+      <div class="nav-section">
+        <div class="nav-section-label" data-i18n="navSectionQuick">快捷入口</div>
+        <button class="nav-item" id="btnQuickDownloads">
+          <span class="nav-icon" data-icon="folder"></span>
+          <span class="nav-label" data-i18n="quickOpenDownloads">打开下载目录</span>
+        </button>
+        <button class="nav-item" id="btnQuickMusic">
+          <span class="nav-icon" data-icon="music"></span>
+          <span class="nav-label" data-i18n="quickOpenMusic">打开音乐目录</span>
+        </button>
+        <button class="nav-item" id="btnQuickPalette">
+          <span class="nav-icon" data-icon="command"></span>
+          <span class="nav-label" data-i18n="quickCommandPalette">命令面板</span>
+          <span class="kbd-chip">Ctrl+K</span>
+        </button>
+      </div>
+
+      <div class="sidebar-spacer"></div>
+
+      <div class="sidebar-dock">
+        <button class="dock-pill-btn" id="btnClipMonitor">
+          <span class="dock-pill-icon" data-icon="clipboard"></span>
+          <span class="pulse-dot"></span>
+          <span class="dock-text" id="clipMonitorText" data-i18n="clipboardMonitorOff">剪贴板监听</span>
+        </button>
+
+        <button class="dock-pill-btn" id="btnVersionPill">
+          <span class="dock-pill-icon" data-icon="refresh"></span>
+          <span class="pulse-dot"></span>
+          <span class="dock-text" id="versionPillText">yt-dlp</span>
+        </button>
+
+        <div class="dock-controls-row">
+          <div class="segmented-mini" id="themeMiniGroup">
+            <button class="seg-mini-btn active" data-theme-val="dark" title="Dark" aria-label="Dark"></button>
+            <button class="seg-mini-btn" data-theme-val="light" title="Light" aria-label="Light"></button>
+            <button class="seg-mini-btn" data-theme-val="system" title="System" aria-label="System"></button>
+          </div>
+          <div class="segmented-mini" id="langMiniGroup" style="max-width:74px;">
+            <button class="seg-mini-btn active" data-lang-val="zh">中</button>
+            <button class="seg-mini-btn" data-lang-val="en">EN</button>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Workspace Column -->
+    <main class="workspace-column">
+      <!-- VIEW 1: DOWNLOADS -->
+      <section class="view-container active" id="view-downloads">
+        <div class="capture-bar-wrap">
+          <div class="capture-row">
+            <div class="capture-capsule">
+              <span class="capture-lead-icon" data-icon="link"></span>
+              <input
+                type="text"
+                class="capture-input"
+                id="urlInput"
+                autocomplete="off"
+                spellcheck="false"
+                data-i18n-ph="urlPlaceholder"
+              />
+              <div class="capture-badges" id="captureBadges">
+                <span class="pill" id="engineBadge" data-i18n="engineAuto">自动识别</span>
+                <span class="pill pill-ok" id="cookieMatchBadge" style="display:none"></span>
+              </div>
+              <button class="icon-inline-btn" id="btnPasteUrl" title="Ctrl+V"></button>
+              <span class="kbd-chip">↵</span>
+            </div>
+
+            <button class="btn btn-primary" id="btnPrimaryDownload"></button>
+            <button class="btn" id="btnBatchAdd" title="Ctrl+B"></button>
+            <button class="btn btn-ghost" id="btnInspectFormats"></button>
+          </div>
+        </div>
+
+        <div class="filter-toolbar">
+          <div class="segmented-tabs" id="filterTabs">
+            <button class="seg-tab active" data-filter="all">
+              <span data-i18n="filterAll">全部</span>
+              <span class="seg-count" id="countAll">0</span>
+            </button>
+            <button class="seg-tab" data-filter="video">
+              <span data-i18n="filterVideo">视频</span>
+              <span class="seg-count" id="countVideo">0</span>
+            </button>
+            <button class="seg-tab" data-filter="music">
+              <span data-i18n="filterMusic">音乐</span>
+              <span class="seg-count" id="countMusic">0</span>
+            </button>
+            <button class="seg-tab" data-filter="active">
+              <span data-i18n="filterActive">进行中</span>
+              <span class="seg-count" id="countActive">0</span>
+            </button>
+            <button class="seg-tab" data-filter="completed">
+              <span data-i18n="filterCompleted">已完成</span>
+              <span class="seg-count" id="countCompleted">0</span>
+            </button>
+          </div>
+
+          <div class="toolbar-actions">
+            <button class="chip-btn" id="chipQuality"></button>
+            <button class="chip-btn" id="chipClearDone" style="display:none"></button>
+            <button class="chip-btn btn-danger" id="chipDeleteSelected" style="display:none"></button>
+          </div>
+        </div>
+
+        <div class="queue-scroll" id="queueScroll">
+          <div class="task-list" id="taskList"></div>
+          <div class="empty-state" id="downloadsEmpty" style="display:none">
+            <div class="empty-art-wrap">
+              <img class="empty-art-img" id="emptyArtImg" src="assets/empty_dark.jpg" alt="" />
+            </div>
+            <h3 class="empty-title" id="emptyTitle"></h3>
+            <p class="empty-desc" id="emptyDesc"></p>
+            <div class="empty-hints">
+              <span class="empty-hint-item"><span class="kbd-chip">Ctrl+V</span> <span data-i18n="emptyHintPaste">粘贴链接</span></span>
+              <span class="empty-hint-item"><span class="kbd-chip">Ctrl+B</span> <span data-i18n="emptyHintBatch">批量导入</span></span>
+              <span class="empty-hint-item"><span class="kbd-chip">Ctrl+K</span> <span data-i18n="emptyHintPalette">命令面板</span></span>
+            </div>
+            <button class="btn" id="btnEmptyBatch"></button>
+          </div>
+        </div>
+      </section>
+
+      <!-- VIEW 2: CONVERTER -->
+      <section class="view-container" id="view-converter">
+        <div class="view-header">
+          <div class="view-title-group">
+            <h1 class="view-title" data-i18n="converterTitle">格式转换工坊 (FFmpeg)</h1>
+            <p class="view-subtitle" data-i18n="converterSubtitle"></p>
+          </div>
+          <div style="display:flex; gap:8px;">
+            <button class="btn btn-sm" id="btnConvOpenOut" data-i18n="btnOpenOutput">打开输出目录</button>
+            <button class="btn btn-primary btn-sm" id="btnConvStart" data-i18n="btnStartConvert">开始批量转换</button>
+            <button class="btn btn-danger btn-sm" id="btnConvStop" style="display:none" data-i18n="btnStopConvert">停止转换</button>
+          </div>
+        </div>
+
+        <div class="converter-scroll">
+          <div class="dropzone" id="convDropzone">
+            <span data-icon="upload" style="color:var(--accent-fg)"></span>
+            <div style="font-size:13.5px; font-weight:600;" data-i18n="dropzoneTitle"></div>
+            <div style="font-size:12px; color:var(--text-muted);" data-i18n="dropzoneHint"></div>
+            <div class="dropzone-actions">
+              <button class="btn btn-sm" id="btnConvAddFiles" data-i18n="btnAddFiles"></button>
+              <button class="btn btn-sm" id="btnConvAddFolder" data-i18n="btnAddFolder"></button>
+              <button class="btn btn-sm btn-ghost" id="btnConvRemove" data-i18n="btnRemove"></button>
+              <button class="btn btn-sm btn-ghost" id="btnConvClear" data-i18n="btnClearList"></button>
+            </div>
+          </div>
+
+          <div class="surface-card">
+            <div style="display:flex; flex-direction:column; gap:14px;">
+              <div class="field-group">
+                <label class="field-label" data-i18n="labelCategory"></label>
+                <div class="segmented-tabs" id="convCategoryTabs" style="align-self:flex-start; flex-wrap:wrap;"></div>
+              </div>
+              <div class="field-group">
+                <label class="field-label" data-i18n="labelPreset"></label>
+                <select class="select" id="convPresetSelect"></select>
+              </div>
+              <label class="toggle-row" style="padding:2px 0;">
+                <div class="toggle-row-text">
+                  <span class="toggle-row-label" data-i18n="optSameDir"></span>
+                </div>
+                <label class="switch">
+                  <input type="checkbox" id="convSameDirCheck" checked />
+                  <span class="switch-track"></span>
+                </label>
+              </label>
+              <div class="input-row" id="convCustomDirRow" style="display:none;">
+                <input type="text" class="input" id="convCustomDirInput" data-i18n-ph="optCustomDir" />
+                <button class="btn btn-sm" id="btnConvBrowseDir" data-i18n="btnBrowse"></button>
+              </div>
+            </div>
+          </div>
+
+          <div class="surface-card" style="padding:12px 14px;">
+            <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:10px;">
+              <span style="font-size:12px; font-weight:600; color:var(--text-secondary);" id="convStatusText">—</span>
+              <span class="mono-text" style="font-size:11.5px; color:var(--text-muted);" id="convProgressText">0%</span>
+            </div>
+            <div class="task-list" id="convQueueList"></div>
+            <div id="convEmptyNotice" style="padding:22px 0; text-align:center; color:var(--text-muted); font-size:12.5px;" data-i18n="converterEmptyQueue"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- VIEW 3: ACCOUNTS -->
+      <section class="view-container" id="view-accounts">
+        <div class="view-header">
+          <div class="view-title-group">
+            <h1 class="view-title" data-i18n="accountsTitle">账户管理中心</h1>
+            <p class="view-subtitle" data-i18n="accountsSubtitle"></p>
+          </div>
+          <button class="btn btn-sm" id="btnOpenCookiesDir" data-i18n="btnOpenCookiesDir"></button>
+        </div>
+
+        <div class="accounts-scroll">
+          <div class="info-banner">
+            <span class="info-banner-icon" data-icon="shield"></span>
+            <span data-i18n="accountsBanner"></span>
+          </div>
+
+          <div class="accounts-grid" id="accountsGrid"></div>
+
+          <div class="accounts-footer">
+            <span data-i18n="accountsFooterHint"></span>
+          </div>
+        </div>
+      </section>
+
+      <!-- VIEW 4: SETTINGS -->
+      <section class="view-container" id="view-settings">
+        <div class="view-header">
+          <div class="view-title-group">
+            <h1 class="view-title" data-i18n="settingsTitle">偏好设置</h1>
+            <p class="view-subtitle" data-i18n="settingsSubtitle"></p>
+          </div>
+        </div>
+
+        <div class="settings-tabs">
+          <div class="segmented-tabs" id="settingsSubTabs">
+            <button class="seg-tab active" data-stab="general" data-i18n="stabGeneral">常规与外观</button>
+            <button class="seg-tab" data-stab="format" data-i18n="stabFormat">画质与格式</button>
+            <button class="seg-tab" data-stab="network" data-i18n="stabNetwork">网络与登录</button>
+            <button class="seg-tab" data-stab="engine" data-i18n="stabEngine">引擎与关于</button>
+          </div>
+        </div>
+
+        <div class="settings-scroll" id="settingsBody"></div>
+      </section>
+
+      <!-- Slide-Up Console Drawer -->
+      <div class="console-drawer" id="consoleDrawer">
+        <div class="console-header">
+          <span data-i18n="consoleTitle">实时运行日志</span>
+          <div style="display:flex; gap:6px;">
+            <button class="btn btn-ghost btn-sm" id="btnCopyLogs" data-i18n="btnCopyLogs">复制日志</button>
+            <button class="btn btn-ghost btn-sm" id="btnClearLogs" data-i18n="btnClearLogs">清空</button>
+            <button class="icon-inline-btn" id="btnCloseConsole"></button>
+          </div>
+        </div>
+        <div class="console-body selectable" id="consoleBody"></div>
+      </div>
+
+      <!-- Bottom Status Bar -->
+      <footer class="statusbar">
+        <div class="status-left">
+          <span class="status-dot" id="statusDot"></span>
+          <span class="status-text" id="statusText" data-i18n="ready">就绪</span>
+        </div>
+        <div class="status-right">
+          <div class="mini-progress-track">
+            <div class="mini-progress-fill" id="globalProgressFill" style="width:0%"></div>
+          </div>
+          <span class="mono-text" id="globalProgressPct" style="min-width:34px; text-align:right;">0%</span>
+          <button class="chip-btn" id="btnToggleConsole" title="Ctrl+L" style="height:22px; padding:0 8px;">
+            <span data-icon="terminal"></span>
+            <span data-i18n="consoleTitle">日志</span>
+            <span class="seg-count" id="logCountBadge">0</span>
+          </button>
+        </div>
+      </footer>
+    </main>
+  </div>
+
+  <!-- Acrylic Context Menu -->
+  <div class="context-menu" id="taskContextMenu"></div>
+
+  <!-- Reusable Modal Backdrop -->
+  <div class="modal-backdrop" id="modalBackdrop">
+    <div class="modal-panel" id="modalPanel"></div>
+  </div>
+
+  <!-- Toast Notifications -->
+  <div class="toast-stack" id="toastStack"></div>
+
+  <script src="js/i18n.js"></script>
+  <script src="js/icons.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

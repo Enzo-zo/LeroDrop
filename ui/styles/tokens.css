@@ -1,0 +1,145 @@
+/* Flagship Design Tokens — Linear + Raycast + Fluent 2 */
+
+:root {
+  --font-sans: "Segoe UI Variable Text", "Segoe UI Variable", "Inter", "Microsoft YaHei UI", system-ui, -apple-system, sans-serif;
+  --font-mono: "Cascadia Mono", "JetBrains Mono", "Consolas", ui-monospace, monospace;
+
+  --radius-xs: 4px;
+  --radius-sm: 6px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --radius-xl: 16px;
+  --radius-pill: 9999px;
+
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-fast: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --sidebar-width: 232px;
+  --sidebar-collapsed-width: 66px;
+}
+
+/* Dark Obsidian (Default) */
+:root,
+[data-theme="dark"] {
+  color-scheme: dark;
+  --bg-shell: #090A0D;
+  --bg-canvas: #101115;
+  --bg-surface: #15171C;
+  --bg-surface-2: #191B22;
+  --bg-surface-hover: #1B1E26;
+  --bg-surface-active: #222631;
+  --bg-recessed: #0B0C10;
+  --bg-popover: rgba(20, 22, 27, 0.88);
+  --bg-backdrop: rgba(4, 5, 8, 0.62);
+
+  --border-subtle: rgba(255, 255, 255, 0.06);
+  --border-default: rgba(255, 255, 255, 0.09);
+  --border-strong: rgba(255, 255, 255, 0.16);
+  --catchlight-top: inset 0 1px 0 rgba(255, 255, 255, 0.055);
+  --shadow-popover: 0 20px 50px rgba(0, 0, 0, 0.62), 0 0 0 1px rgba(255, 255, 255, 0.08);
+  --shadow-modal: 0 28px 70px rgba(0, 0, 0, 0.72), 0 0 0 1px rgba(255, 255, 255, 0.10);
+
+  --text-primary: #F5F6F8;
+  --text-secondary: #949AA6;
+  --text-muted: #646B78;
+
+  --accent: #6366F1;
+  --accent-hover: #818CF8;
+  --accent-soft: rgba(99, 102, 241, 0.14);
+  --accent-border: rgba(99, 102, 241, 0.30);
+  --accent-fg: #A5B4FC;
+
+  --cta-bg: #F5F6F8;
+  --cta-fg: #090A0D;
+  --cta-hover: #FFFFFF;
+
+  --pill-info-bg: rgba(99, 102, 241, 0.14);
+  --pill-info-border: rgba(99, 102, 241, 0.28);
+  --pill-info-fg: #A5B4FC;
+
+  --pill-warn-bg: rgba(245, 158, 11, 0.13);
+  --pill-warn-border: rgba(245, 158, 11, 0.28);
+  --pill-warn-fg: #FBBF24;
+
+  --pill-ok-bg: rgba(34, 197, 94, 0.13);
+  --pill-ok-border: rgba(34, 197, 94, 0.28);
+  --pill-ok-fg: #4ADE80;
+
+  --pill-err-bg: rgba(239, 68, 68, 0.13);
+  --pill-err-border: rgba(239, 68, 68, 0.30);
+  --pill-err-fg: #F87171;
+
+  --pill-neutral-bg: rgba(255, 255, 255, 0.055);
+  --pill-neutral-border: rgba(255, 255, 255, 0.10);
+  --pill-neutral-fg: #949AA6;
+
+  --kbd-bg: #181A20;
+  --kbd-border: rgba(255, 255, 255, 0.11);
+  --kbd-shadow: 0 1px 0 rgba(0, 0, 0, 0.55);
+
+  --scrollbar-thumb: rgba(255, 255, 255, 0.12);
+  --scrollbar-thumb-hover: rgba(255, 255, 255, 0.24);
+  --progress-track: rgba(255, 255, 255, 0.07);
+}
+
+/* Porcelain Light */
+[data-theme="light"] {
+  color-scheme: light;
+  --bg-shell: #F3F4F6;
+  --bg-canvas: #FFFFFF;
+  --bg-surface: #F9FAFB;
+  --bg-surface-2: #F3F5F8;
+  --bg-surface-hover: #F1F3F7;
+  --bg-surface-active: #E8ECF2;
+  --bg-recessed: #F4F5F8;
+  --bg-popover: rgba(255, 255, 255, 0.92);
+  --bg-backdrop: rgba(15, 23, 42, 0.36);
+
+  --border-subtle: rgba(15, 23, 42, 0.07);
+  --border-default: rgba(15, 23, 42, 0.11);
+  --border-strong: rgba(15, 23, 42, 0.20);
+  --catchlight-top: inset 0 1px 0 rgba(255, 255, 255, 0.85);
+  --shadow-popover: 0 16px 40px rgba(15, 23, 42, 0.12), 0 0 0 1px rgba(15, 23, 42, 0.08);
+  --shadow-modal: 0 24px 60px rgba(15, 23, 42, 0.18), 0 0 0 1px rgba(15, 23, 42, 0.10);
+
+  --text-primary: #111318;
+  --text-secondary: #4E5563;
+  --text-muted: #7C8391;
+
+  --accent: #4F46E5;
+  --accent-hover: #4338CA;
+  --accent-soft: rgba(79, 70, 229, 0.09);
+  --accent-border: rgba(79, 70, 229, 0.24);
+  --accent-fg: #4338CA;
+
+  --cta-bg: #111318;
+  --cta-fg: #FFFFFF;
+  --cta-hover: #252935;
+
+  --pill-info-bg: rgba(79, 70, 229, 0.09);
+  --pill-info-border: rgba(79, 70, 229, 0.22);
+  --pill-info-fg: #4338CA;
+
+  --pill-warn-bg: rgba(217, 119, 6, 0.10);
+  --pill-warn-border: rgba(217, 119, 6, 0.24);
+  --pill-warn-fg: #B45309;
+
+  --pill-ok-bg: rgba(22, 163, 74, 0.10);
+  --pill-ok-border: rgba(22, 163, 74, 0.24);
+  --pill-ok-fg: #15803D;
+
+  --pill-err-bg: rgba(220, 38, 38, 0.10);
+  --pill-err-border: rgba(220, 38, 38, 0.24);
+  --pill-err-fg: #B91C1C;
+
+  --pill-neutral-bg: rgba(15, 23, 42, 0.055);
+  --pill-neutral-border: rgba(15, 23, 42, 0.10);
+  --pill-neutral-fg: #4E5563;
+
+  --kbd-bg: #FFFFFF;
+  --kbd-border: rgba(15, 23, 42, 0.14);
+  --kbd-shadow: 0 1px 0 rgba(15, 23, 42, 0.08);
+
+  --scrollbar-thumb: rgba(15, 23, 42, 0.16);
+  --scrollbar-thumb-hover: rgba(15, 23, 42, 0.28);
+  --progress-track: rgba(15, 23, 42, 0.08);
+}

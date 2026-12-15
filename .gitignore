@@ -1,0 +1,38 @@
+# Binary executables & archives
+*.exe
+*.dll
+*.zip
+*.7z
+*.rar
+
+# Build & Python caches
+build/
+dist/
+.build_venv/
+__pycache__/
+.ui_cache/
+*.py[cod]
+*$py.class
+*.spec
+
+# Archive & release output folders
+_archive/
+realese/
+release/
+
+# Personal data, cookies, local configs & launch scripts
+cookies/
+cookies.txt
+*cookies*.txt
+lerodrop_settings.json
+lerodrop_history.json
+*_settings.json
+*_history.json
+*.bat
+*.log
+
+# OS / IDE metadata
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
